@@ -42,12 +42,12 @@ select json_object(
   'today', date('now', 'localtime'),
   'at', strftime('%H:%M', 'now', 'localtime'),
   'first', (select ${local("%Y-%m-%d")} from m order by timestamp limit 1),
-  'total', (select json_object(${SUMS}, 'days', count(distinct ${local("%Y-%m-%d")})) from m),
-  'models', (select json_group_array(json(j)) from (
+  'total', json((select json_object(${SUMS}, 'days', count(distinct ${local("%Y-%m-%d")})) from m)),
+  'models', json((select json_group_array(json(j)) from (
     select json_object('model', model, 'provider', provider, ${SUMS}) j
-    from m group by provider, model)),
-  'buckets', (select json_group_array(json_object('k', k, 'tokens', tokens, 'cost', cost)) from (
-    select ${local(bucket)} k, sum(total_tokens) tokens, sum(cost_total) cost from m group by k))
+    from m group by provider, model))),
+  'buckets', json((select json_group_array(json_object('k', k, 'tokens', tokens, 'cost', cost)) from (
+    select ${local(bucket)} k, sum(total_tokens) tokens, sum(cost_total) cost from m group by k)))
 );`;
 }
 

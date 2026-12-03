@@ -1,5 +1,6 @@
 {
   "place": "none",
   "title": "OMP Usage",
-  "overlay": { "kind": "dialog", "width": 900, "height": 720 }
+  "overlay": { "kind": "dialog", "width": 900, "height": 720 },
+  "palette": [{ "title": "OMP Usage: tokens and cost", "command": "mod.open", "args": { "name": "omp-usage" }, "words": "omp usage tokens cost stats spend models" }]
 }

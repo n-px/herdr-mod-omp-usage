@@ -64,8 +64,9 @@ The body scrolls; the header stays.
 ## Built from
 
 - `mods/omp-usage/mod.json`: `"place": "none"`, title "OMP Usage",
-  `"overlay": { "kind": "dialog", "width": 900, "height": 720 }`. Opened with
-  `mod.open {name: "omp-usage"}`.
+  `"overlay": { "kind": "dialog", "width": 900, "height": 720 }`, and a
+  `"palette"` entry "OMP Usage: tokens and cost" (words: omp usage tokens
+  cost stats spend models). Opened with `mod.open {name: "omp-usage"}`.
 - `main.js`: the view. `herdr` functions: `theme`, `props`, `closeOverlay`,
   `checking`. Its range is kept in `localStorage` under `range`.
 - `data.js`: everything about the data. `herdr` functions: `exec`, `home`.
@@ -101,6 +102,10 @@ The body scrolls; the header stays.
 - Let sqlite compute the start of the range and the day of each row with
   `'localtime'`, and walk the days in UTC from the date it returns: the
   script's own time zone may not be the machine's.
+- Wrap each nested JSON subquery (`total`, `models`, `buckets`) in `json(...)`.
+  Newer sqlite (seen on 3.54.1) drops the JSON subtype across a scalar
+  subquery, so without it `json_object` embeds them as strings and the view
+  fails with "not a function".
 - Don't size things in px from `on_size_change`: it reports pixels after the
   app's zoom, and bars and cards computed from it come out too narrow.
 - Est. cost is omp's estimate at API prices, not what a subscription charged.
